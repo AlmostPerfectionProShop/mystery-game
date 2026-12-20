@@ -179,36 +179,36 @@ export default function App() {
             </div>
             
             {/* Drawn Score */}
-            <div
-              className="absolute flex flex-col items-center justify-center"
-              style={{ top: '47%', left, width, height: '16%' }}
-            >
-              <div className="flex h-full w-full items-center justify-center">
-                {isDrawing[key] ? (
-                  <motion.span
-                    key={`draw-${drawnScores[key]}`}
-                    initial={{ opacity: 0.7, scale: 0.92 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.08 }}
-                    className="text-[4.6vw] font-black tracking-tight text-sky-300 drop-shadow-[0_4px_10px_rgba(0,0,0,0.95)] lg:text-7xl"
-                  >
-                    {drawnScores[key] !== null ? drawnScores[key] : '--'}
-                  </motion.span>
-                ) : drawnScores[key] !== null ? (
-                  <motion.span
-                    initial={{ opacity: 0, scale: 0.7 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.45, type: 'spring', stiffness: 120 }}
-                    className="text-[4.8vw] font-black tracking-tight text-white drop-shadow-[0_4px_12px_rgba(56,189,248,0.85)] lg:text-7xl"
-                  >
-                    {drawnScores[key]}
-                  </motion.span>
-                ) : (
-                  <span className="text-[3.2vw] font-bold text-white/25 lg:text-5xl">---</span>
-                )}
-              </div>
-            </div>
-
+<div
+  className="absolute flex flex-col items-center justify-center"
+  style={{ top: '46.5%', left, width, height: '16.5%' }}
+>
+  <div className="flex h-full w-full items-center justify-center">
+    {isDrawing[key] ? (
+      <motion.span
+        key={`draw-${drawnScores[key]}`}
+        initial={{ opacity: 0.7, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.08 }}
+        className="text-[7.2vw] font-black leading-none tracking-tight text-sky-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)] lg:text-[110px]"
+      >
+        {drawnScores[key] !== null ? drawnScores[key] : '--'}
+      </motion.span>
+    ) : drawnScores[key] !== null ? (
+      <motion.span
+        initial={{ opacity: 0, scale: 0.7 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.45, type: 'spring', stiffness: 120 }}
+        className="text-[7.5vw] font-black leading-none tracking-tight text-white drop-shadow-[0_5px_16px_rgba(56,189,248,0.85)] lg:text-[116px]"
+      >
+        {drawnScores[key]}
+      </motion.span>
+    ) : (
+      <span className="text-[4.2vw] font-bold text-white/25 lg:text-6xl">---</span>
+    )}
+  </div>
+</div>
+            
             {/* Draw Button */}
             {drawnScores[key] === null && (
               <div
@@ -238,23 +238,23 @@ export default function App() {
         </div>
         
         {/* MYSTERY SERIES TOTAL SCORE */}
-        <div
-          className="absolute flex items-center justify-center"
-          style={{ top: '79.5%', left: '35%', width: '30%', height: '14.5%' }}
-        >
-          {seriesTotal !== null ? (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, type: 'spring', stiffness: 100, delay: 0.15 }}
-              className="text-[5vw] font-black tracking-tight text-yellow-400 drop-shadow-[0_4px_14px_rgba(0,0,0,0.95)] lg:text-7xl"
-            >
-              {seriesTotal}
-            </motion.span>
-          ) : (
-            <span className="text-[3.4vw] font-bold text-white/25 lg:text-5xl">---</span>
-          )}
-        </div>
+<div
+  className="absolute flex items-center justify-center"
+  style={{ top: '79.2%', left: '35%', width: '30%', height: '15%' }}
+>
+  {seriesTotal !== null ? (
+    <motion.span
+      initial={{ opacity: 0, scale: 0.7 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.6, type: 'spring', stiffness: 100, delay: 0.15 }}
+      className="text-[7.8vw] font-black leading-none tracking-tight text-yellow-400 drop-shadow-[0_5px_16px_rgba(0,0,0,0.95)] lg:text-[124px]"
+    >
+      {seriesTotal}
+    </motion.span>
+  ) : (
+    <span className="text-[4.2vw] font-bold text-white/25 lg:text-6xl">---</span>
+  )}
+</div>
 
         {/* CONTROL BUTTONS */}
         <div className="absolute bottom-[0.8%] left-1/2 flex -translate-x-1/2 items-center gap-3 opacity-80 transition hover:opacity-100">
