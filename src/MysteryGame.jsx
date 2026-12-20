@@ -56,12 +56,12 @@ export default function App() {
       : null;
 
   // Percentage coordinates mapped directly to your clean 16:9 background image
-  const gameSlots = [
-    { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%' },
-    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%' },
-    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%' },
-  ];
-
+const gameSlots = [
+  { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '28.5%' },
+  { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '53.5%' },
+  { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '78.5%' },
+];
+  
   // --- SETUP SCREEN (Styled to match the broadcast theme) ---
   if (showSetup) {
     return (
@@ -170,16 +170,16 @@ export default function App() {
         {/* GAME 1, 2, 3 OVERLAYS */}
         {gameSlots.map(({ key, label, left, width }) => (
           <React.Fragment key={key}>
-            {/* Prize Amount (sits inside the gold "PRIZE: $" ribbon) */}
-            <div
-              className="absolute flex items-center justify-start"
-              style={{ top: '41.2%', left: `calc(${left} + 13.9%)`, width: '9%', height: '4.8%' }}
-            >
-              <span className="text-[1.5vw] font-black text-slate-900 lg:text-2xl">
-                {prizes[key]}
-              </span>
-            </div>
-
+{/* Prize Amount (sits inside the gold "PRIZE: $" ribbon) */}
+<div
+  className="absolute flex items-center justify-start"
+  style={{ top: '41.0%', left: prizeLeft, width: '9%', height: '5.0%' }}
+>
+  <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+    {prizes[key]}
+  </span>
+</div>
+            
             {/* Drawn Score (center of the glass panel) */}
             <div
               className="absolute flex flex-col items-center justify-center"
@@ -229,16 +229,16 @@ export default function App() {
           </React.Fragment>
         ))}
 
-        {/* MYSTERY SERIES PRIZE (inside bottom gold "PRIZE: $" ribbon) */}
-        <div
-          className="absolute flex items-center justify-start"
-          style={{ top: '73.9%', left: '52.8%', width: '10%', height: '4.6%' }}
-        >
-          <span className="text-[1.5vw] font-black text-slate-900 lg:text-2xl">
-            {prizes.series}
-          </span>
-        </div>
-
+{/* MYSTERY SERIES PRIZE (inside bottom gold "PRIZE: $" ribbon) */}
+<div
+  className="absolute flex items-center justify-start"
+  style={{ top: '73.8%', left: '53.6%', width: '10%', height: '5.0%' }}
+>
+  <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+    {prizes.series}
+  </span>
+</div>
+        
         {/* MYSTERY SERIES TOTAL SCORE */}
         <div
           className="absolute flex items-center justify-center"
