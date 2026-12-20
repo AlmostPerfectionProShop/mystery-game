@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const BroadcastInput = ({ id, placeholder, value, onChange, type = "text", className = "" }) => (
   <input
@@ -21,10 +21,28 @@ export default function App() {
   const [showSetup, setShowSetup] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
 
+  // Controls the zoomed-in spotlight overlay
+  const [zoomGame, setZoomGame] = useState(null);
+  const zoomTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (zoomTimerRef.current) clearTimeout(zoomTimerRef.current);
+    };
+  }, []);
+
   const randomScore = () => Math.floor(Math.random() * (300 - minScore + 1)) + minScore;
 
+  const dismissZoom = () => {
+    if (zoomTimerRef.current) clearTimeout(zoomTimerRef.current);
+    setZoomGame(null);
+  };
+
   const drawGame = (gameKey) => {
+    if (zoomTimerRef.current) clearTimeout(zoomTimerRef.current);
+    setZoomGame(gameKey);
     setIsDrawing((prev) => ({ ...prev, [gameKey]: true }));
+
     let frame = 0;
     const interval = setInterval(() => {
       const score = randomScore();
@@ -33,11 +51,16 @@ export default function App() {
       if (frame >= 30) {
         clearInterval(interval);
         setIsDrawing((prev) => ({ ...prev, [gameKey]: false }));
+        // Hold the zoomed number for 30 seconds, then return to normal view
+        zoomTimerRef.current = setTimeout(() => {
+          setZoomGame(null);
+        }, 30000);
       }
     }, 100);
   };
 
   const reset = () => {
+    dismissZoom();
     setDrawnScores({ g1: null, g2: null, g3: null });
     setShowSettings(false);
   };
@@ -59,7 +82,7 @@ export default function App() {
     { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '52.1%' },
     { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '76.8%' },
   ];
-  
+
   // --- SETUP SCREEN ---
   if (showSetup) {
     return (
@@ -158,7 +181,7 @@ export default function App() {
         <div
           className="absolute flex items-center justify-center"
           style={{ top: '26.9%', left: '41%', width: '18%', height: '4.6%' }}
-          >
+        >
           <span className="text-[1.9vw] font-black uppercase leading-none tracking-wider text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)] lg:text-[26px]">
             WEEK {weekNumber}
           </span>
@@ -167,48 +190,47 @@ export default function App() {
         {/* GAME 1, 2, 3 OVERLAYS */}
         {gameSlots.map(({ key, label, left, width, prizeLeft }) => (
           <React.Fragment key={key}>
-        
             {/* Prize Amount */}
-              <div
-                className="absolute flex items-center justify-start"
-                style={{ top: '41.4%', left: prizeLeft, width: '9%', height: '5.2%' }}
-              >
+            <div
+              className="absolute flex items-center justify-start"
+              style={{ top: '41.6%', left: prizeLeft, width: '9%', height: '5.2%' }}
+            >
               <span className="text-[2.2vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[28px]">
                 {prizes[key]}
               </span>
             </div>
-            
+
             {/* Drawn Score */}
-<div
-  className="absolute flex flex-col items-center justify-center"
-  style={{ top: '46.5%', left, width, height: '16.5%' }}
->
-  <div className="flex h-full w-full items-center justify-center">
-    {isDrawing[key] ? (
-      <motion.span
-        key={`draw-${drawnScores[key]}`}
-        initial={{ opacity: 0.7, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.08 }}
-        className="text-[7.2vw] font-black leading-none tracking-tight text-sky-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)] lg:text-[110px]"
-      >
-        {drawnScores[key] !== null ? drawnScores[key] : '--'}
-      </motion.span>
-    ) : drawnScores[key] !== null ? (
-      <motion.span
-        initial={{ opacity: 0, scale: 0.7 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45, type: 'spring', stiffness: 120 }}
-        className="text-[7.5vw] font-black leading-none tracking-tight text-white drop-shadow-[0_5px_16px_rgba(56,189,248,0.85)] lg:text-[116px]"
-      >
-        {drawnScores[key]}
-      </motion.span>
-    ) : (
-      <span className="text-[4.2vw] font-bold text-white/25 lg:text-6xl">---</span>
-    )}
-  </div>
-</div>
-            
+            <div
+              className="absolute flex flex-col items-center justify-center"
+              style={{ top: '46.5%', left, width, height: '16.5%' }}
+            >
+              <div className="flex h-full w-full items-center justify-center">
+                {isDrawing[key] ? (
+                  <motion.span
+                    key={`draw-${drawnScores[key]}`}
+                    initial={{ opacity: 0.7, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.08 }}
+                    className="text-[7.2vw] font-black leading-none tracking-tight text-sky-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)] lg:text-[110px]"
+                  >
+                    {drawnScores[key] !== null ? drawnScores[key] : '--'}
+                  </motion.span>
+                ) : drawnScores[key] !== null ? (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.45, type: 'spring', stiffness: 120 }}
+                    className="text-[7.5vw] font-black leading-none tracking-tight text-white drop-shadow-[0_5px_16px_rgba(56,189,248,0.85)] lg:text-[116px]"
+                  >
+                    {drawnScores[key]}
+                  </motion.span>
+                ) : (
+                  <span className="text-[4.2vw] font-bold text-white/25 lg:text-6xl">---</span>
+                )}
+              </div>
+            </div>
+
             {/* Draw Button */}
             {drawnScores[key] === null && (
               <div
@@ -228,33 +250,33 @@ export default function App() {
         ))}
 
         {/* MYSTERY SERIES PRIZE */}
-          <div
-            className="absolute flex items-center justify-start"
-            style={{ top: '73.5%', left: '52.2%', width: '12%', height: '5.2%' }}
-          >
+        <div
+          className="absolute flex items-center justify-start"
+          style={{ top: '73.5%', left: '52.2%', width: '12%', height: '5.2%' }}
+        >
           <span className="text-[2.3vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[29px]">
             {prizes.series}
           </span>
         </div>
-        
+
         {/* MYSTERY SERIES TOTAL SCORE */}
-<div
-  className="absolute flex items-center justify-center"
-  style={{ top: '79.2%', left: '35%', width: '30%', height: '15%' }}
->
-  {seriesTotal !== null ? (
-    <motion.span
-      initial={{ opacity: 0, scale: 0.7 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6, type: 'spring', stiffness: 100, delay: 0.15 }}
-      className="text-[7.8vw] font-black leading-none tracking-tight text-yellow-400 drop-shadow-[0_5px_16px_rgba(0,0,0,0.95)] lg:text-[124px]"
-    >
-      {seriesTotal}
-    </motion.span>
-  ) : (
-    <span className="text-[4.2vw] font-bold text-white/25 lg:text-6xl">---</span>
-  )}
-</div>
+        <div
+          className="absolute flex items-center justify-center"
+          style={{ top: '79.2%', left: '35%', width: '30%', height: '15%' }}
+        >
+          {seriesTotal !== null ? (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, type: 'spring', stiffness: 100, delay: 0.15 }}
+              className="text-[7.8vw] font-black leading-none tracking-tight text-yellow-400 drop-shadow-[0_5px_16px_rgba(0,0,0,0.95)] lg:text-[124px]"
+            >
+              {seriesTotal}
+            </motion.span>
+          ) : (
+            <span className="text-[4.2vw] font-bold text-white/25 lg:text-6xl">---</span>
+          )}
+        </div>
 
         {/* CONTROL BUTTONS */}
         <div className="absolute bottom-[0.8%] left-1/2 flex -translate-x-1/2 items-center gap-3 opacity-80 transition hover:opacity-100">
@@ -271,6 +293,47 @@ export default function App() {
             Edit Week / Prizes
           </button>
         </div>
+
+        {/* ZOOM SPOTLIGHT OVERLAY (Holds for 30s, tap anywhere to dismiss early) */}
+        <AnimatePresence>
+          {zoomGame && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={dismissZoom}
+              className="absolute inset-0 z-40 flex cursor-pointer items-center justify-center bg-black/75 backdrop-blur-sm"
+            >
+              <motion.div
+                initial={{ scale: 0.35, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.35, opacity: 0 }}
+                transition={{ duration: 0.35, type: 'spring', stiffness: 180, damping: 20 }}
+                className="flex flex-col items-center justify-center rounded-3xl border-4 border-yellow-400/90 bg-gradient-to-b from-slate-900/95 via-slate-950/95 to-black/95 px-16 py-10 shadow-[0_0_80px_rgba(250,204,21,0.35)]"
+              >
+                <span className="text-[3vw] font-black uppercase tracking-[0.2em] text-yellow-400 lg:text-4xl">
+                  GAME {zoomGame[1]}
+                </span>
+                <span className="mt-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 px-6 py-1 text-[2vw] font-black text-[#1e1b18] shadow lg:text-2xl">
+                  PRIZE: ${prizes[zoomGame]}
+                </span>
+                <span
+                  className={`mt-4 text-[18vw] font-black leading-none tracking-tight lg:text-[260px] ${
+                    isDrawing[zoomGame]
+                      ? 'text-sky-300 drop-shadow-[0_6px_25px_rgba(56,189,248,0.8)]'
+                      : 'text-white drop-shadow-[0_8px_35px_rgba(250,204,21,0.7)]'
+                  }`}
+                >
+                  {drawnScores[zoomGame] !== null ? drawnScores[zoomGame] : '--'}
+                </span>
+                <span className="mt-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                  {isDrawing[zoomGame] ? 'Drawing...' : 'Tap anywhere to return'}
+                </span>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* EDIT WEEK & PRIZES MODAL */}
         {showSettings && (
