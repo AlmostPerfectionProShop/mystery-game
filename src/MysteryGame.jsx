@@ -228,15 +228,15 @@ export default function App() {
         ))}
 
         {/* MYSTERY SERIES PRIZE */}
-        <div
-          className="absolute flex items-center justify-start"
-          style={{ top: '73.8%', left: '53.6%', width: '10%', height: '5.0%' }}
-        >
-          <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+          <div
+            className="absolute flex items-center justify-start"
+            style={{ top: '73.5%', left: '54.2%', width: '12%', height: '5.2%' }}
+          >
+          <span className="text-[2.2vw] font-black leading-none tracking-tight text-slate-900 lg:text-[28px]">
             {prizes.series}
           </span>
         </div>
-
+        
         {/* MYSTERY SERIES TOTAL SCORE */}
         <div
           className="absolute flex items-center justify-center"
