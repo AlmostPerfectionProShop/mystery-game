@@ -157,7 +157,7 @@ export default function App() {
         {/* WEEK BADGE */}
         <div
           className="absolute flex items-center justify-center"
-          style={{ top: '26.6%', left: '41%', width: '18%', height: '4.6%' }}
+          style={{ top: '26.9%', left: '41%', width: '18%', height: '4.6%' }}
           >
           <span className="text-[1.9vw] font-black uppercase leading-none tracking-wider text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)] lg:text-[26px]">
             WEEK {weekNumber}
