@@ -303,34 +303,94 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={dismissZoom}
-              className="absolute inset-0 z-40 flex cursor-pointer items-center justify-center bg-black/75 backdrop-blur-sm"
+              className="absolute inset-0 z-40 flex cursor-pointer items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
             >
-              <motion.div
-                initial={{ scale: 0.35, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.35, opacity: 0 }}
-                transition={{ duration: 0.35, type: 'spring', stiffness: 180, damping: 20 }}
-                className="flex flex-col items-center justify-center rounded-3xl border-4 border-yellow-400/90 bg-gradient-to-b from-slate-900/95 via-slate-950/95 to-black/95 px-16 py-10 shadow-[0_0_80px_rgba(250,204,21,0.35)]"
-              >
-                <span className="text-[3vw] font-black uppercase tracking-[0.2em] text-yellow-400 lg:text-4xl">
-                  GAME {zoomGame[1]}
-                </span>
-                <span className="mt-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 px-6 py-1 text-[2vw] font-black text-[#1e1b18] shadow lg:text-2xl">
-                  PRIZE: ${prizes[zoomGame]}
-                </span>
-                <span
-                  className={`mt-4 text-[18vw] font-black leading-none tracking-tight lg:text-[260px] ${
-                    isDrawing[zoomGame]
-                      ? 'text-sky-300 drop-shadow-[0_6px_25px_rgba(56,189,248,0.8)]'
-                      : 'text-white drop-shadow-[0_8px_35px_rgba(250,204,21,0.7)]'
-                  }`}
+              {zoomGame === 'g3' ? (
+                /* DUAL SPOTLIGHT FOR GAME 3 + MYSTERY SERIES */
+                <motion.div
+                  initial={{ scale: 0.35, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.35, opacity: 0 }}
+                  transition={{ duration: 0.35, type: 'spring', stiffness: 180, damping: 20 }}
+                  className="flex flex-col items-center"
                 >
-                  {drawnScores[zoomGame] !== null ? drawnScores[zoomGame] : '--'}
-                </span>
-                <span className="mt-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
-                  {isDrawing[zoomGame] ? 'Drawing...' : 'Tap anywhere to return'}
-                </span>
-              </motion.div>
+                  <div className="flex flex-row items-stretch justify-center gap-6 lg:gap-10">
+                    {/* GAME 3 CARD */}
+                    <div className="flex min-w-[34vw] flex-col items-center justify-center rounded-3xl border-4 border-yellow-400/90 bg-gradient-to-b from-slate-900/95 via-slate-950/95 to-black/95 px-10 py-8 shadow-[0_0_70px_rgba(56,189,248,0.3)] lg:min-w-[420px] lg:px-14 lg:py-10">
+                      <span className="text-[2.4vw] font-black uppercase tracking-[0.2em] text-yellow-400 lg:text-3xl">
+                        GAME 3
+                      </span>
+                      <span className="mt-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 px-5 py-1 text-[1.6vw] font-black text-[#1e1b18] shadow lg:text-xl">
+                        PRIZE: ${prizes.g3}
+                      </span>
+                      <span
+                        className={`mt-4 text-[12vw] font-black leading-none tracking-tight lg:text-[170px] ${
+                          isDrawing.g3
+                            ? 'text-sky-300 drop-shadow-[0_6px_25px_rgba(56,189,248,0.8)]'
+                            : 'text-white drop-shadow-[0_8px_35px_rgba(250,204,21,0.5)]'
+                        }`}
+                      >
+                        {drawnScores.g3 !== null ? drawnScores.g3 : '--'}
+                      </span>
+                    </div>
+
+                    {/* MYSTERY SERIES CARD */}
+                    <div className="flex min-w-[34vw] flex-col items-center justify-center rounded-3xl border-4 border-yellow-400 bg-gradient-to-b from-slate-900/95 via-slate-950/95 to-black/95 px-10 py-8 shadow-[0_0_80px_rgba(250,204,21,0.4)] lg:min-w-[420px] lg:px-14 lg:py-10">
+                      <span className="text-[2.4vw] font-black uppercase tracking-[0.2em] text-yellow-400 lg:text-3xl">
+                        MYSTERY SERIES
+                      </span>
+                      <span className="mt-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 px-5 py-1 text-[1.6vw] font-black text-[#1e1b18] shadow lg:text-xl">
+                        PRIZE: ${prizes.series}
+                      </span>
+                      {!isDrawing.g3 && seriesTotal !== null ? (
+                        <motion.span
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.5, type: 'spring', stiffness: 140 }}
+                          className="mt-4 text-[12vw] font-black leading-none tracking-tight text-yellow-400 drop-shadow-[0_8px_35px_rgba(250,204,21,0.85)] lg:text-[170px]"
+                        >
+                          {seriesTotal}
+                        </motion.span>
+                      ) : (
+                        <span className="mt-4 text-[10vw] font-bold leading-none text-white/25 lg:text-[140px]">
+                          ---
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <span className="mt-5 text-xs font-semibold uppercase tracking-widest text-slate-300">
+                    {isDrawing.g3 ? 'Drawing Game 3...' : 'Tap anywhere to return'}
+                  </span>
+                </motion.div>
+              ) : (
+                /* SINGLE SPOTLIGHT FOR GAME 1 & GAME 2 */
+                <motion.div
+                  initial={{ scale: 0.35, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.35, opacity: 0 }}
+                  transition={{ duration: 0.35, type: 'spring', stiffness: 180, damping: 20 }}
+                  className="flex flex-col items-center justify-center rounded-3xl border-4 border-yellow-400/90 bg-gradient-to-b from-slate-900/95 via-slate-950/95 to-black/95 px-16 py-10 shadow-[0_0_80px_rgba(250,204,21,0.35)]"
+                >
+                  <span className="text-[3vw] font-black uppercase tracking-[0.2em] text-yellow-400 lg:text-4xl">
+                    GAME {zoomGame[1]}
+                  </span>
+                  <span className="mt-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 px-6 py-1 text-[2vw] font-black text-[#1e1b18] shadow lg:text-2xl">
+                    PRIZE: ${prizes[zoomGame]}
+                  </span>
+                  <span
+                    className={`mt-4 text-[18vw] font-black leading-none tracking-tight lg:text-[260px] ${
+                      isDrawing[zoomGame]
+                        ? 'text-sky-300 drop-shadow-[0_6px_25px_rgba(56,189,248,0.8)]'
+                        : 'text-white drop-shadow-[0_8px_35px_rgba(250,204,21,0.7)]'
+                    }`}
+                  >
+                    {drawnScores[zoomGame] !== null ? drawnScores[zoomGame] : '--'}
+                  </span>
+                  <span className="mt-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                    {isDrawing[zoomGame] ? 'Drawing...' : 'Tap anywhere to return'}
+                  </span>
+                </motion.div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
