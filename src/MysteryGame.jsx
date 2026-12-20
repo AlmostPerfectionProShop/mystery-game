@@ -56,8 +56,8 @@ export default function App() {
 
   const gameSlots = [
     { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '27.2%' },
-    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '51.6%' },
-    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '76.6%' },
+    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '51.9%' },
+    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '76.9%' },
   ];
   
   // --- SETUP SCREEN ---
