@@ -55,11 +55,11 @@ export default function App() {
       : null;
 
   const gameSlots = [
-    { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '28.5%' },
-    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '53.5%' },
-    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '78.5%' },
+    { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '28.0%' },
+    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '53.0%' },
+    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '78.0%' },
   ];
-
+  
   // --- SETUP SCREEN ---
   if (showSetup) {
     return (
@@ -167,16 +167,17 @@ export default function App() {
         {/* GAME 1, 2, 3 OVERLAYS */}
         {gameSlots.map(({ key, label, left, width, prizeLeft }) => (
           <React.Fragment key={key}>
+        
             {/* Prize Amount */}
-            <div
-              className="absolute flex items-center justify-start"
-              style={{ top: '41.0%', left: prizeLeft, width: '9%', height: '5.0%' }}
-            >
-              <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+              <div
+                className="absolute flex items-center justify-start"
+                style={{ top: '40.8%', left: prizeLeft, width: '9%', height: '5.2%' }}
+              >
+              <span className="text-[2.2vw] font-black leading-none tracking-tight text-slate-900 lg:text-[28px]">
                 {prizes[key]}
               </span>
             </div>
-
+            
             {/* Drawn Score */}
             <div
               className="absolute flex flex-col items-center justify-center"
