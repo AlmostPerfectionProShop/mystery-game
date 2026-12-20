@@ -171,9 +171,9 @@ export default function App() {
             {/* Prize Amount */}
               <div
                 className="absolute flex items-center justify-start"
-                style={{ top: '40.8%', left: prizeLeft, width: '9%', height: '5.2%' }}
+                style={{ top: '41.4%', left: prizeLeft, width: '9%', height: '5.2%' }}
               >
-              <span className="text-[2.2vw] font-black leading-none tracking-tight text-slate-900 lg:text-[28px]">
+              <span className="text-[2.2vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[28px]">
                 {prizes[key]}
               </span>
             </div>
@@ -230,9 +230,9 @@ export default function App() {
         {/* MYSTERY SERIES PRIZE */}
           <div
             className="absolute flex items-center justify-start"
-            style={{ top: '73.5%', left: '52.2%', width: '12%', height: '5.2%' }}
+            style={{ top: '73.6%', left: '51.8%', width: '12%', height: '5.2%' }}
           >
-          <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+          <span className="text-[2.3vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[29px]">
             {prizes.series}
           </span>
         </div>
