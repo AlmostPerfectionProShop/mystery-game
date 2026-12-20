@@ -173,7 +173,7 @@ export default function App() {
             {/* Prize Amount (sits inside the gold "PRIZE: $" ribbon) */}
             <div
               className="absolute flex items-center justify-start"
-              style={{ top: '41.6%', left: `calc(${left} + 11.4%)`, width: '9%', height: '4.8%' }}
+              style={{ top: '41.2%', left: `calc(${left} + 13.9%)`, width: '9%', height: '4.8%' }}
             >
               <span className="text-[1.5vw] font-black text-slate-900 lg:text-2xl">
                 {prizes[key]}
@@ -232,7 +232,7 @@ export default function App() {
         {/* MYSTERY SERIES PRIZE (inside bottom gold "PRIZE: $" ribbon) */}
         <div
           className="absolute flex items-center justify-start"
-          style={{ top: '74.1%', left: '51.4%', width: '10%', height: '4.6%' }}
+          style={{ top: '73.9%', left: '52.8%', width: '10%', height: '4.6%' }}
         >
           <span className="text-[1.5vw] font-black text-slate-900 lg:text-2xl">
             {prizes.series}
