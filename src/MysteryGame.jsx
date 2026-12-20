@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
-// --- Broadcast-styled UI helper components ---
 const BroadcastInput = ({ id, placeholder, value, onChange, type = "text", className = "" }) => (
   <input
     id={id}
@@ -16,7 +15,7 @@ const BroadcastInput = ({ id, placeholder, value, onChange, type = "text", class
 export default function App() {
   const [weekNumber, setWeekNumber] = useState(16);
   const [minScore, setMinScore] = useState(125);
-  const [prizes, setPrizes] = useState({ g1: 214, g2: 214, g3: 214, series: 214 });
+  const [prizes, setPrizes] = useState({ g1: 214, g2: 214, g3: 214, series: 560 });
   const [drawnScores, setDrawnScores] = useState({ g1: null, g2: null, g3: null });
   const [isDrawing, setIsDrawing] = useState({ g1: false, g2: false, g3: false });
   const [showSetup, setShowSetup] = useState(true);
@@ -55,14 +54,13 @@ export default function App() {
       ? drawnScores.g1 + drawnScores.g2 + drawnScores.g3
       : null;
 
-  // Percentage coordinates mapped directly to your clean 16:9 background image
-const gameSlots = [
-  { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '28.5%' },
-  { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '53.5%' },
-  { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '78.5%' },
-];
-  
-  // --- SETUP SCREEN (Styled to match the broadcast theme) ---
+  const gameSlots = [
+    { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '28.5%' },
+    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '53.5%' },
+    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '78.5%' },
+  ];
+
+  // --- SETUP SCREEN ---
   if (showSetup) {
     return (
       <div
@@ -148,7 +146,6 @@ const gameSlots = [
   // --- MAIN 16:9 BROADCAST DRAWING SCREEN ---
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-black p-2">
-      {/* Locked 16:9 Stage matching your background image */}
       <div
         className="relative aspect-video w-full max-w-[1600px] overflow-hidden rounded-lg shadow-2xl select-none"
         style={{
@@ -157,7 +154,7 @@ const gameSlots = [
           backgroundPosition: 'center',
         }}
       >
-        {/* WEEK BADGE (Under "MYSTERY GAME DRAWING") */}
+        {/* WEEK BADGE */}
         <div
           className="absolute flex items-center justify-center"
           style={{ top: '26.1%', left: '41%', width: '18%', height: '4.4%' }}
@@ -168,19 +165,19 @@ const gameSlots = [
         </div>
 
         {/* GAME 1, 2, 3 OVERLAYS */}
-        {gameSlots.map(({ key, label, left, width }) => (
+        {gameSlots.map(({ key, label, left, width, prizeLeft }) => (
           <React.Fragment key={key}>
-{/* Prize Amount (sits inside the gold "PRIZE: $" ribbon) */}
-<div
-  className="absolute flex items-center justify-start"
-  style={{ top: '41.0%', left: prizeLeft, width: '9%', height: '5.0%' }}
->
-  <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
-    {prizes[key]}
-  </span>
-</div>
-            
-            {/* Drawn Score (center of the glass panel) */}
+            {/* Prize Amount */}
+            <div
+              className="absolute flex items-center justify-start"
+              style={{ top: '41.0%', left: prizeLeft, width: '9%', height: '5.0%' }}
+            >
+              <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+                {prizes[key]}
+              </span>
+            </div>
+
+            {/* Drawn Score */}
             <div
               className="absolute flex flex-col items-center justify-center"
               style={{ top: '47%', left, width, height: '16%' }}
@@ -211,7 +208,7 @@ const gameSlots = [
               </div>
             </div>
 
-            {/* Draw Button (floating cleanly along bottom edge of each card) */}
+            {/* Draw Button */}
             {drawnScores[key] === null && (
               <div
                 className="absolute flex items-center justify-center"
@@ -229,16 +226,16 @@ const gameSlots = [
           </React.Fragment>
         ))}
 
-{/* MYSTERY SERIES PRIZE (inside bottom gold "PRIZE: $" ribbon) */}
-<div
-  className="absolute flex items-center justify-start"
-  style={{ top: '73.8%', left: '53.6%', width: '10%', height: '5.0%' }}
->
-  <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
-    {prizes.series}
-  </span>
-</div>
-        
+        {/* MYSTERY SERIES PRIZE */}
+        <div
+          className="absolute flex items-center justify-start"
+          style={{ top: '73.8%', left: '53.6%', width: '10%', height: '5.0%' }}
+        >
+          <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
+            {prizes.series}
+          </span>
+        </div>
+
         {/* MYSTERY SERIES TOTAL SCORE */}
         <div
           className="absolute flex items-center justify-center"
@@ -258,8 +255,8 @@ const gameSlots = [
           )}
         </div>
 
-        {/* DISCREET CONTROL BUTTONS (Bottom Center) */}
-        <div className="absolute bottom-[1.8%] left-1/2 flex -translate-x-1/2 items-center gap-3 opacity-80 transition hover:opacity-100">
+        {/* CONTROL BUTTONS */}
+        <div className="absolute bottom-[0.8%] left-1/2 flex -translate-x-1/2 items-center gap-3 opacity-80 transition hover:opacity-100">
           <button
             onClick={reset}
             className="rounded-md border border-red-400/70 bg-red-900/80 px-3 py-1 text-[0.9vw] font-bold uppercase tracking-wider text-white shadow backdrop-blur-sm transition hover:bg-red-700 lg:text-xs"
