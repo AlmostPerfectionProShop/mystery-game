@@ -55,9 +55,9 @@ export default function App() {
       : null;
 
   const gameSlots = [
-    { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '28.0%' },
-    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '53.0%' },
-    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '78.0%' },
+    { key: 'g1', label: 'GAME 1', left: '13.8%', width: '21.8%', prizeLeft: '27.2%' },
+    { key: 'g2', label: 'GAME 2', left: '38.8%', width: '21.8%', prizeLeft: '52.2%' },
+    { key: 'g3', label: 'GAME 3', left: '63.9%', width: '21.8%', prizeLeft: '77.2%' },
   ];
   
   // --- SETUP SCREEN ---
@@ -230,9 +230,9 @@ export default function App() {
         {/* MYSTERY SERIES PRIZE */}
           <div
             className="absolute flex items-center justify-start"
-            style={{ top: '73.5%', left: '54.2%', width: '12%', height: '5.2%' }}
+            style={{ top: '73.5%', left: '52.2%', width: '12%', height: '5.2%' }}
           >
-          <span className="text-[2.2vw] font-black leading-none tracking-tight text-slate-900 lg:text-[28px]">
+          <span className="text-[2.1vw] font-black leading-none tracking-tight text-slate-900 lg:text-[26px]">
             {prizes.series}
           </span>
         </div>
