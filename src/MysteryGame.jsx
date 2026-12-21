@@ -13,9 +13,9 @@ const BroadcastInput = ({ id, placeholder, value, onChange, type = "text", class
 );
 
 export default function App() {
-  const [weekNumber, setWeekNumber] = useState(16);
+  const [weekNumber, setWeekNumber] = useState(0);
   const [minScore, setMinScore] = useState(125);
-  const [prizes, setPrizes] = useState({ g1: 214, g2: 214, g3: 214, series: 560 });
+  const [prizes, setPrizes] = useState({ g1: 0, g2: 0, g3: 0, series: 0 });
   const [drawnScores, setDrawnScores] = useState({ g1: null, g2: null, g3: null });
   const [isDrawing, setIsDrawing] = useState({ g1: false, g2: false, g3: false });
   const [showSetup, setShowSetup] = useState(true);
