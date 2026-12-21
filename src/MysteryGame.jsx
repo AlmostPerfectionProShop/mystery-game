@@ -195,7 +195,7 @@ export default function App() {
               className="absolute flex items-center justify-start"
               style={{ top: '41.3%', left: prizeLeft, width: '9%', height: '5.2%' }}
             >
-              <span className="text-[2.2vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[28px]">
+              <span className="text-[2.2vw] font-black leading-none tracking-tight text-[#192133] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[28px]">
                 {prizes[key]}
               </span>
             </div>
@@ -254,7 +254,7 @@ export default function App() {
           className="absolute flex items-center justify-start"
           style={{ top: '73.5%', left: '52.2%', width: '12%', height: '5.2%' }}
         >
-          <span className="text-[2.3vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[29px]">
+          <span className="text-[2.3vw] font-black leading-none tracking-tight text-[#192133] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[29px]">
             {prizes.series}
           </span>
         </div>
