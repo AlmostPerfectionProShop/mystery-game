@@ -193,7 +193,7 @@ export default function App() {
             {/* Prize Amount */}
             <div
               className="absolute flex items-center justify-start"
-              style={{ top: '41.4%', left: prizeLeft, width: '9%', height: '5.2%' }}
+              style={{ top: '41.3%', left: prizeLeft, width: '9%', height: '5.2%' }}
             >
               <span className="text-[2.2vw] font-black leading-none tracking-tight text-[#1e1b18] drop-shadow-[0_1px_0_rgba(255,235,170,0.45)] lg:text-[28px]">
                 {prizes[key]}
